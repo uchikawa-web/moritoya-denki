@@ -1,0 +1,161 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images"
+public_folder: "/images"
+
+locale: "ja"
+publish_mode: simple
+
+site_url: https://tsuruta-tatami.netlify.app
+display_url: https://tsuruta-tatami.netlify.app
+logo_url: /images/logo-placeholder.svg
+
+collections:
+  - name: "settings"
+    label: "🏪 屋号・基本情報"
+    description: "屋号・連絡先・受付時間・強みなどを編集できます。「Publish」ボタンで反映されます。"
+    files:
+      - file: "_data/settings.json"
+        label: "屋号・連絡先・受付時間"
+        name: "settings"
+        fields:
+          - { label: "屋号", name: "site_name", widget: "string" }
+          - { label: "屋号(ふりがな)", name: "site_name_kana", widget: "string", required: false }
+          - { label: "サブタイトル", name: "site_subtitle", widget: "string" }
+          - { label: "店主・代表者名(任意)", name: "owner_name", widget: "string", required: false }
+          - { label: "キャッチコピー", name: "catchcopy", widget: "string" }
+          - { label: "サブキャッチ(英語)", name: "catchcopy_sub", widget: "string", required: false }
+          - { label: "リード文", name: "catchcopy_lead", widget: "text" }
+          - { label: "電話(固定)", name: "phone_main", widget: "string" }
+          - { label: "電話(固定)リンク(tel:形式)", name: "phone_main_link", widget: "string" }
+          - { label: "電話(携帯)", name: "phone_mobile", widget: "string", required: false }
+          - { label: "電話(携帯)リンク", name: "phone_mobile_link", widget: "string", required: false }
+          - { label: "FAX", name: "fax", widget: "string", required: false }
+          - { label: "メールアドレス", name: "email", widget: "string" }
+          - label: "住所(任意)"
+            name: "address"
+            widget: "object"
+            fields:
+              - { label: "ラベル", name: "label", widget: "string" }
+              - { label: "郵便番号", name: "zip", widget: "string", required: false }
+              - { label: "都道府県", name: "prefecture", widget: "string" }
+              - { label: "市区町村", name: "city", widget: "string", required: false }
+              - { label: "番地・建物", name: "street", widget: "string", required: false }
+          - { label: "住所(1行表記)", name: "address_full", widget: "string", required: false }
+          - { label: "実績年数(数字)", name: "experience_years", widget: "string", required: false }
+          - { label: "集合住宅実績棟数", name: "buildings_count", widget: "string", required: false }
+          - { label: "実績の表現", name: "founded_note", widget: "string", required: false }
+          - label: "対応エリア(グループ)"
+            name: "service_area_groups"
+            widget: "list"
+            fields:
+              - { label: "グループ名", name: "title", widget: "string" }
+              - label: "エリア"
+                name: "items"
+                widget: "list"
+                field: { label: "エリア", name: "item", widget: "string" }
+          - { label: "広域対応", name: "service_area_wide", widget: "string", required: false }
+          - label: "受付時間"
+            name: "hours"
+            widget: "list"
+            fields:
+              - { label: "ラベル", name: "day", widget: "string" }
+              - { label: "時間", name: "time", widget: "string" }
+          - label: "強み(4枚カード)"
+            name: "strengths"
+            widget: "list"
+            fields:
+              - { label: "番号", name: "num", widget: "string" }
+              - { label: "見出し", name: "title", widget: "string" }
+              - { label: "本文", name: "lead", widget: "text" }
+          - { label: "店主からのご挨拶", name: "owner_message", widget: "text" }
+
+  - name: "services"
+    label: "📡 工事メニュー"
+    files:
+      - file: "_data/services.json"
+        label: "工事メニュー一覧"
+        name: "services"
+        fields:
+          - label: "工事メニュー"
+            name: "services"
+            widget: "list"
+            fields:
+              - { label: "ID", name: "id", widget: "string" }
+              - { label: "メニュー名", name: "name", widget: "string" }
+              - { label: "サブタイトル(英語)", name: "subtitle", widget: "string" }
+              - { label: "詳細説明", name: "lead", widget: "text" }
+              - label: "対応内容"
+                name: "applicable"
+                widget: "list"
+                field: { label: "項目", name: "item", widget: "string" }
+
+  - name: "photos"
+    label: "📷 写真の差し替え"
+    files:
+      - file: "_data/photos.json"
+        label: "サイト内の画像"
+        name: "photos"
+        fields:
+          - { label: "🏷 ロゴ画像", name: "logo_main", widget: "image", hint: "推奨 横長 220x60px" }
+          - { label: "ヒーロー背景", name: "hero_bg", widget: "image" }
+          - { label: "サービス 地デジ", name: "service_chideji", widget: "image", required: false }
+          - { label: "サービス BS/CS", name: "service_bs_cs", widget: "image", required: false }
+          - { label: "サービス 4K/8K", name: "service_4k_8k", widget: "image", required: false }
+          - { label: "サービス スターリンク", name: "service_starlink", widget: "image", required: false }
+          - { label: "サービス マンション共聴", name: "service_mansion", widget: "image", required: false }
+          - { label: "サービス ブースター", name: "service_booster", widget: "image", required: false }
+          - { label: "作業シーン", name: "scene_work", widget: "image", required: false }
+          - { label: "店主写真", name: "owner_photo", widget: "image", required: false }
+          - { label: "CTA背景", name: "cta_bg", widget: "image", required: false }
+          - { label: "OGP共有用画像", name: "og_image", widget: "image" }
+          - { label: "📷 工事写真集 1", name: "gallery_01", widget: "image", required: false, hint: "工事写真集ページに表示。空欄なら未登録枠表示。" }
+          - { label: "📷 工事写真集 2", name: "gallery_02", widget: "image", required: false }
+          - { label: "📷 工事写真集 3", name: "gallery_03", widget: "image", required: false }
+          - { label: "📷 工事写真集 4", name: "gallery_04", widget: "image", required: false }
+          - { label: "📷 工事写真集 5", name: "gallery_05", widget: "image", required: false }
+          - { label: "📷 工事写真集 6", name: "gallery_06", widget: "image", required: false }
+          - { label: "📷 工事写真集 7", name: "gallery_07", widget: "image", required: false }
+          - { label: "📷 工事写真集 8", name: "gallery_08", widget: "image", required: false }
+          - { label: "📷 工事写真集 9", name: "gallery_09", widget: "image", required: false }
+
+  - name: "faq"
+    label: "❓ よくあるご質問"
+    files:
+      - file: "_data/faq.json"
+        label: "FAQ"
+        name: "faq"
+        fields:
+          - label: "FAQ"
+            name: "faqs"
+            widget: "list"
+            fields:
+              - { label: "質問", name: "q", widget: "string" }
+              - { label: "回答", name: "a", widget: "text" }
+
+  - name: "voices"
+    label: "💬 お客様の声"
+    files:
+      - file: "_data/voices.json"
+        label: "お客様の声"
+        name: "voices"
+        fields:
+          - label: "お客様の声"
+            name: "voices"
+            widget: "list"
+            fields:
+              - { label: "コメント", name: "comment", widget: "text" }
+              - { label: "属性", name: "age", widget: "string", required: false }
+              - { label: "在住エリア", name: "area", widget: "string", required: false }
+
+  - name: "news"
+    label: "📰 お知らせ"
+    folder: "_posts/news"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "タイトル", name: "title", widget: "string" }
+      - { label: "公開日", name: "date", widget: "datetime" }
+      - { label: "本文", name: "body", widget: "markdown" }

@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /expired/
+Disallow: /thanks.html
+
+Sitemap: https://moritoya-denki.netlify.app/sitemap.xml
